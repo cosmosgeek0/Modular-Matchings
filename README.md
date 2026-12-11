@@ -1,5 +1,7 @@
 # Modular Matchings
 
+**Arithmetic certificates for modular matchings.** Four explicit elliptic-curve families give three disjoint matching tests, twelve small-level polynomial checks and finite boundary conditions. The paper distinguishes these calculations from the outstanding wild-ramification argument. [Read the PDF](modular-matching-arithmetic-certificates.pdf) · [LaTeX](modular-matching-arithmetic-certificates.tex).
+
 This project gives exact arithmetic checks for four explicit families of elliptic curves. It includes the twelve polynomials for levels 4 and 16, all three pairings, their torsion filters away from the residue characteristic, and the residue computations at the boundary. The remaining wild-ramification case is explained below.
 
 [Download the reproducible data and programs](modular-matchings.zip). With Python 3.13 and SymPy 1.14.0, run `python modular.py`, `python good_region.py`, `python boundary.py` and `python level_checks.py` from the extracted directory. The expected outputs are included.

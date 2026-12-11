@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,geometry,hyperref,microtype}
+\geometry{margin=24mm}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\vp}{v_p}
+\newtheorem{proposition}{Proposition}
+\title{Finite Arithmetic Certificates for Three Modular Matchings\\on an Explicit Curve in $Y(1)^4$}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For four explicit rational $j$-functions, we give reproducible local Tate-parameter filters for the three disjoint pairings and all four triples of coordinates, together with finite boundary computations. We also give irreducibility and geometric-isogeny exclusion certificates for twelve level-$4$ and level-$16$ equations. These finite arithmetic tests are exact. In particular, the small-level exclusions and the tests for prime-to-$p$ Tate ratios have explicit inputs independent of any conjectural height bound. We separate these results from the proposed global singleton description of the atypical locus, which still requires uniform wild-inertia arguments in ramified local fields.
+\end{abstract}
+
+\section{Fixed input and scope of the results}
+Set
+\[
+D=2431=11\cdot13\cdot17,\quad (a_1,a_2,a_3,a_4)=(5,2216,941,1722),
+\qquad j_i(t)=\frac{t-a_i}{D(t-i)}.
+\]
+The parameter domain is $\mathbb P^1\setminus\{1,2,3,4\}$. At $t=\infty$ all four values equal $1/D$. This value is not a CM $j$-invariant, since CM $j$-invariants are algebraic integers. We study geometric isogeny of the four elliptic curves with these $j$-invariants, not isogeny over a specified number field. In particular no choice of quadratic twists of the elliptic models affects the question.
+
+The three disjoint matchings are assigned primes as follows:
+\[
+\begin{array}{c|c|rrrr}
+p&\text{matching}&a_1&a_2&a_3&a_4\pmod p\\\midrule
+11&12\mid34&5&5&6&6\\
+13&13\mid24&5&6&5&6\\
+17&14\mid23&5&6&6&5
+\end{array}
+\]
+In the source record, ``An exact list for three disjoint modular matchings'' claimed that $t=\infty$ was the unique complex parameter admitting a disjoint matching. The subsequent section, ``Completing the entire atypical locus on this curve,'' added triple-isogeny and CM cases. A later recovery pass reproduced all finite filters and small-level tests but withheld the singleton theorem because the wild-inertia arguments had not received independent analytic verification. This paper reports the latter, narrower certificate. It does not promote an earlier proposed global conclusion into a verified theorem. The separate earlier construction with functions $1+c_it$ and $1+1/t$ (corrected from $1/t$ in the source) is not the curve studied here; neither its generic finiteness argument nor the semiabelian or toric examples are included.
+
+Distinct poles imply that no pair of $j_i$ is identically isogenous. Indeed the cyclic modular equation $\Phi_N$ is monic in either coordinate and cannot vanish identically when one $j$ has a pole and the other is finite there. Any point with an isogeny has algebraic parameter (apart from the rational infinity already displayed). This permits considering embeddings into algebraic closures of the indicated $p$-adic fields. The results below concern this one fixed curve. No priority claim or general Zilber--Pink conclusion is made.
+
+\section{Tate expansion and the finite filter}
+For $j$ of negative valuation, denote its Tate parameter by $Q(j)$, and put $w=1/j$. The expansion is
+\begin{equation}\label{inversej}
+Q(j)=w+744w^2+750420w^3+O(w^4).
+\end{equation}
+Indeed substitution into $j(q)=q^{-1}+744+196884q+\cdots$ gives these two successive coefficients. The expansion, including the longer fixed-point calculation in Section~\ref{boundary}, is obtained from
+\[
+qj(q)=\frac{E_4(q)^3}{\prod_{n\ge1}(1-q^n)^{24}},\qquad
+E_4(q)=1+240\sum_{n\ge1}\sigma_3(n)q^n.
+\]
+For a Tate curve the geometric isogeny condition requires nonzero integer powers of the two Tate parameters to coincide (see \cite{tate}). When the valuations of both parameters agree and are positive, their quotient must be a root of unity. Write $Q_i=Q(j_i(t))$ when this is defined.
+
+\subsection{Good residue region}
+Fix one of the three primes $p$ and matching $ij\mid kl$ in the table. In this section assume that the projective reduction of $t$ avoids $1,\dots,6$. In particular $\infty$ belongs to this region. All $j_b$ have valuation $-1$, and all $Q_b$ have valuation $1$. Define
+\[
+x=\frac{t-i}{t-j},\qquad n_b(x)=(j-b)x+b-i,
+\qquad U_b(x)=\frac{D}{p}\frac{n_b(x)}{n_{a_b}(x)}.
+\]
+Then $1/j_b=pU_b$, and $x=1$ corresponds to $t=\infty$. Let $u=Q_i/Q_j$, $v=Q_k/Q_l$. Modulo $p^2$ their expansions have the form
+\[
+u=x+pA(x),\qquad v=F(x)+pB(x),
+\]
+where $F=n_k/n_l$ and
+\begin{align}
+A&=\frac{x(x-1)}{n_{a_i}}\left(\frac{a_i-a_j}{p}+744\frac Dp(j-i)\right),\label{A}\\
+ B&=\frac{F(x)(x-1)}{n_{a_k}}\left(\frac{a_k-a_l}{p}+744\frac Dp(l-k)\right).\label{B}
+\end{align}
+These relations follow by dividing the two inverse-$j$ expansions in (\ref{inversej}) and using the matched congruences of numerator roots. Inverting $u=x+pA(x)$ to first order yields $x=u-pA(u)$, hence
+\[
+v=F(u)+pG(u)\pmod{p^2},\qquad G=B-AF'.
+\]
+For the analogous test on a triple, take $i,j$ to be its unique internal matched pair at $p$ and $k$ its remaining index. Take $v=Q_k/Q_j$ instead, and use
+\begin{equation}\label{tripleFG}
+ F=\frac{n_k n_{a_j}}{n_j n_{a_k}},\qquad
+ B=744\frac Dp F\left(\frac{n_k}{n_{a_k}}-\frac{n_j}{n_{a_j}}\right),\qquad G=B-AF'.
+\end{equation}
+In this case $F$ is the full lifted rational leading ratio, not just its reduced expression.
+
+\subsection{Teichm\"uller candidates in arbitrary residue degree}
+Suppose $u,v$ are both roots of unity of order prime to $p$. Such roots lie in unramified extensions, are uniquely determined by their residues, and are taken to their $p$th powers by arithmetic Frobenius. The leading equation $u\equiv x\pmod p$ has unit derivative in the good domain. Inversion on the residue disk at the finite precisions used here gives the displayed first-order relation for $v$. Frobenius therefore imposes the following congruence on $u$:
+\begin{equation}\label{frobenius}
+\frac{F(x^p)-F(x)^p}{p}+G(x^p)=0\pmod p.
+\end{equation}
+In (\ref{frobenius}) $x$ now denotes the variable for the residue of $u$. The quotient by $p$ must be taken \emph{before} reducing coefficients. More explicitly, write $F=N/L$, $G=M/H$ over $\Z$ with cancellations performed. The test polynomial is the numerator of the rational expression
+\[
+\frac{N(x^p)L(x)^p-N(x)^p L(x^p)}{pL(x^p)L(x)^p}
+       +\frac{M(x^p)}{H(x^p)}
+\]
+reduced modulo $p$ after cancelling its denominator. Remove the roots of the forbidden residue factors $\prod_{b=1}^6 n_b$ and denominator factors. This is a finite polynomial over $\F_p$ and deals with arbitrary residue extensions: no bound on the degree of the parameter field is used.
+
+For each remaining distinct monic irreducible factor $h$ of degree $d$, work in
+\[
+R_h=(\Z/p^3\Z)[x]/(\widetilde h(x)),
+\]
+where $\widetilde h$ is a coefficient lift. For a unit $y$, raising it to $p^{3d}$ produces the Teichm\"uller lift of its residue modulo $p^3$. Let $u$ be the lift of the residue root, and $v_0$ the lift of the residue of $F(u)$. Starting at $X=u$, repeat three times
+\begin{equation}\label{iteration}
+X\longleftarrow X+u-\frac{q_i(X)}{q_j(X)},\qquad
+q_b(X)=U_b(X)\left(1+744pU_b(X)+750420p^2U_b(X)^2\right).
+\end{equation}
+Here $q_b$ is $Q_b/p$ modulo $p^3$. All divisions take place in $R_h$ with unit denominators. The congruence $q_i(X)/q_j(X)=u$ is checked at the end. Retain $h$ only when $q_k(X)/q_l(X)=v_0$ (or $q_k(X)/q_j(X)=v_0$ for a triple). Since each update increases the precision by at least one digit, this reproduces the required inverse at this precision.
+
+\begin{proposition}[Finite good-region certificates]\label{goodprop}
+For the three matchings and twelve prime/triple cases the polynomial test (\ref{frobenius}) and the lift test (\ref{iteration}) have the factor degrees listed below. In every case the only surviving factor is $x-1$. Thus a simultaneous pair of prime-to-$p$ Tate ratios in this good residue region can occur only in the residue of infinity. The unit-slope inverse and the exact equality of the two $j$-functions there imply the actual parameter is infinity in the prime-to-$p$ case.
+\end{proposition}
+\begin{center}\small
+\begin{tabular}{c l l}
+\toprule
+$p$&Distinct factor degrees for the matching&Survivor\\\midrule
+11&$1,3,5,34$&$x-1$\\
+13&$1,3,47$&$x-1$\\
+17&$1,1,2,2,7,20,32$&$x-1$\\\bottomrule
+\end{tabular}
+\end{center}
+The twelve triple cases give the following complete lists of distinct factor degrees (in each row the final lift test keeps just $x-1$):
+\begin{center}\small
+\begin{tabular}{c c l r}
+\toprule
+$p$&Triple&Degrees&Sum\\\midrule
+11&123&$1,2,2,2,18,18$&43\\
+11&124&$1,10,14,18$&43\\
+11&134&$1,1,2,9,28$&41\\
+11&234&$1,7,35$&43\\
+13&123&$1,1,1,22,23$&48\\
+13&124&$1,3,8,14,25$&51\\
+13&134&$1,1,1,4,19,22$&48\\
+13&234&$1,1,2,18,27$&49\\
+17&123&$1,1,2,2,29,30$&65\\
+17&124&$1,2,62$&65\\
+17&134&$1,1,2,3,4,15,40$&66\\
+17&234&$1,1,2,3,3,5,51$&66\\\bottomrule
+\end{tabular}
+\end{center}
+For illustration, the original source records the degree-three factor at $p=11$ as $x^3+5x^2+8x+10$, with residual mismatch $(Q_k/Q_l-v_0)/121=9+2x\pmod h$ after the lift test. The full factor degrees, exclusions, and this individual residual value were reproduced in the accompanying exact replay. At the survivor $u=1$ exactly, not merely modulo $p^3$, because a prime-to-$p$ root with residue one is one. The two Tate parameters agree, so the $j$-values agree. Their ratio in the local coordinate has unit slope at $x=1$, giving its unique lift there. This also follows from the direct rational equality computation in Section~\ref{levels}. Proposition~\ref{goodprop} makes no assertion about roots of unity with a nontrivial $p$-part.
+
+\section{Finite boundary certificates for disjoint matchings}\label{boundary}
+The remaining residue disks at each prime are the two numerator residues $5,6$ and the four pole residues $1,2,3,4$. These computations assume that the healthy pair (the other pair of the matching) has prime-to-$p$ torsion ratio. Its two valuations are equal to one, and its residue is in $\F_p^\times$. Hence the ratio is a root of $u^{p-1}=1$. It is uniquely determined by the residue. On each disk the ratio has unit derivative in the local parameter, so it determines a unique candidate, with $t$ in $\Q_p$. This is the finite boundary branch of the proposed proof, not an exclusion of all wild roots.
+
+The Hensel lift is implemented digit by digit. For $t_0$ one of the six specified residues, set $t=t_0$ and at precision $p^{j+1}$ choose the unique $c\in\{0,\ldots,p-1\}$ such that $t+cp^j$ satisfies $(Q_k/Q_l)^{p-1}=1\pmod{p^{j+1}}$ for the healthy pair $k,l$. To compute $Q_b/p$, use the fixed-point equation
+\begin{equation}\label{fixed}
+z=U\cdot(qj(q))\big|_{q=pz},\qquad U=\frac{D}{p}\frac{t-b}{t-a_b}.
+\end{equation}
+The coefficients of $qj(q)$ through degree five, independently formed from $E_4$ and the product above, are
+\[
+1,\ 744,\ 196884,\ 21493760,\ 864299970,\ 20245856256.
+\]
+At precision $p^6$ the remaining terms vanish. The iteration in (\ref{fixed}) gains one digit at each step.
+
+\subsection{Numerator residues}
+At $t_0=5,6$ the healthy ratio gives the following unique lifted parameter modulo $p^2$. The other pair has integral $j$-values, and the table specifies their reduced values and traces of Frobenius. A nonzero trace at these primes is ordinary; the geometric ordinary endomorphism field is $\Q(\sqrt{a_p^2-4p})$. Zero trace is supersingular. Distinct ordinary fields, or one ordinary and one supersingular reduction, preclude geometric isogeny \cite{waterhouse}.
+\begin{center}\small
+\begin{tabular}{r r r c c}
+\toprule
+$p$&$t_0$&$t\pmod{p^2}$&Other pair's $j$-values&Traces\\\midrule
+11&5&93&$2,9$&$-4,2$\\
+11&6&94&$0,3$&$0,6$\\
+13&5&44&$6,10$&$2,-4$\\
+13&6&58&$6,8$&$2,-3$\\
+17&5&141&$10,11$&$6,2$\\
+17&6&176&$3,10$&$1,6$\\\bottomrule
+\end{tabular}
+\end{center}
+For example at $p=11,t\equiv93\pmod{121}$ the traces $-4,2$ give discriminants $-28,-40$, hence different quadratic fields. Integral $j$ implies potentially good reduction; after a finite extension good reductions exist and an isogeny would specialize to an isogeny. The comparison is thus independent of the elliptic model or twist chosen to count points.
+
+\subsection{Pole residues}
+At a pole residue $i$ let $j$ be its mate. The healthy ratio is lifted to precision $p^6$. In all twelve cases $\vp(t-i)=1$, so $\vp(Q_i)=2$ and $\vp(Q_j)=1$. The isogeny condition requires $W_0=Q_i/Q_j^2$ to be a root of unity. Here $W_0$ is a unit of $\Q_p$; its torsion condition is $W_0^{p-1}=1$. The exact finite computations are
+\begin{center}\small
+\begin{tabular}{r r r r r}
+\toprule
+$p$&Pole $i$&$t\pmod{p^6}$&$W_0\pmod{p^4}$&$\vp(W_0^{p-1}-1)$\\\midrule
+11&1&227778&2609&1\\
+11&2&558153&9752&1\\
+11&3&245600&14045&3\\
+11&4&1327198&9030&1\\
+13&1&3905279&23228&1\\
+13&2&2758836&1655&1\\
+13&3&1017812&6953&1\\
+13&4&2569298&15968&1\\
+17&1&21184806&73407&2\\
+17&2&22109454&58890&1\\
+17&3&11058554&66364&1\\
+17&4&21189399&18002&1\\\bottomrule
+\end{tabular}
+\end{center}
+Every valuation is finite and below the precision four. Thus the prime-to-$p$ healthy-ratio candidate is excluded at every pole residue. These six numerator and twelve pole rows are reproduced by the finite boundary script. Together with Proposition~\ref{goodprop}, they leave only infinity \emph{under the prime-to-$p$ hypotheses} in the corresponding regions. The remaining local ramified cases are stated explicitly in Section~\ref{wild}.
+
+\section{Small-level polynomial and reduction certificates}\label{levels}
+A separate part of the record gives global finite-level computations. These are useful without the preceding wild-inertia proof. Equality of two distinct coordinates has precisely the one finite solution in each row (as well as infinity):
+\[
+\begin{array}{c|rrrrrr}
+\text{pair}&12&13&14&23&24&34\\\midrule
+\displaystyle t&\frac{1103}{1105}&\frac{463}{467}&\frac{851}{857}&\frac{2383}{638}&\frac{1355}{124}&\frac{701}{390}
+\end{array}
+\]
+For example cross multiplication gives $t=(a_j i-a_i j)/(i+a_j-j-a_i)$. The source uses their good residue values respectively at $(13,11,11,11,11,13)$ as $(\infty,9,7,\infty,8,\infty)$ in a conditional triple argument.
+
+For $N=4,16$ use the genus-zero parametrizations of $X_0(N)$ in Maier \cite{maier}. With parameter $z$ define
+\begin{align*}
+w_4(z)&=z,& c_4&=256,\\
+w_{16}(z)&=z(z+4)(z^2+4z+8),& c_{16}&=8,\\
+J_N(z)&=\frac{(w_N(z)^2+16w_N(z)+16)^3}{w_N(z)(w_N(z)+16)}.
+\end{align*}
+The source and target modular functions are $J_N(z)$ and $J_N(c_N/z)$. The prior supplement checked these exact functions and the Fricke constants against Maier's primary paper (printed p.~24, the $N=4$ bullet and $N=16$ substitution). The algebraic replay uses these functions directly. Put
+\[
+T_i(J)=\frac{DiJ-a_i}{DJ-1},\qquad J_N=A/B,\qquad J_N(c_N/z)=C/E,
+\]
+with each rational function cancelled over $\Q$ and represented by integer coprime polynomials. Then all twelve polynomials used below are specified explicitly as the primitive integer polynomials
+\begin{equation}\label{levelpoly}
+P_{N,ij}(z)=\operatorname{prim}\left(
+ (DiA-a_iB)(DC-E)-(DjC-a_jE)(DA-B)\right),\quad i<j.
+\end{equation}
+Their degrees are 12 and 48 respectively; the sign is immaterial. All ascending coefficient arrays are supplied in \texttt{level-polynomials.json}. The factored expression (\ref{levelpoly}) is an exact definition of every polynomial, not a degree-only description. To illustrate the actual polynomial arithmetic, the $N=4$, pair $12$ numerator reduces modulo 59, in ascending powers of $z$, to
+\[
+(17,19,23,31,30,20,46,56,56,16,5,21,3).
+\]
+It vanishes simply at $z=11$; the modular source and target values there are $25$ and $53$. The recovered parameter is $t=0$ modulo 59, at which the four $j$-values are $(25,53,54,58)$. These are obtained by evaluating the original rational functions, not from an isogeny search. This example is a worked coordinate check of (\ref{levelpoly}).
+
+\subsection{Irreducibility in characteristic zero}
+For a primitive polynomial a proper rational factor must have a degree that is a nontrivial subset sum of factor degrees at each prime of squarefree full-degree reduction. The next table gives the checked factorizations. Each entry is $p$: list of degrees. For every row and level their possible degree sets intersect only in zero and the full degree.
+\begin{center}\footnotesize
+\begin{tabular}{c p{0.37\textwidth} p{0.46\textwidth}}
+\toprule
+Pair&Level 4&Level 16\\\midrule
+12&7: $(5,7)$; 19: $(2,10)$&5: $(6,9,15,18)$; 7: $(3,16,29)$\\
+13&7: $(2,4,6)$; 23: $(1,3,4,4)$; 37: $(1,1,10)$&23: $(48)$\\
+14&5: $(1,5,6)$; 7: $(4,8)$&5: $(6,42)$; 7: $(10,12,13,13)$\\
+23&7: $(2,4,6)$; 19: $(1,1,2,8)$; 31: $(1,11)$&7: $(8,12,12,16)$; 29: $(1,1,2,3,9,32)$; 31: $(15,16,17)$; 37: $(1,1,2,22,22)$\\
+24&19: $(12)$&5: $(8,19,21)$; 23: $(2,10,36)$\\
+34&23: $(12)$&23: $(48)$\\\bottomrule
+\end{tabular}
+\end{center}
+For instance the subset sums for $P_{4,12}$ at 7 are $0,5,7,12$, whereas those at 19 are $0,2,10,12$. Their intersection is $\{0,12\}$. The entire table is verified by finite-field factorization in the replay, including preservation of degree and squarefreeness. Hence all twelve polynomials are irreducible.
+
+\subsection{Finite-field obstruction to a third isogenous coordinate}
+For each polynomial the next table gives a simple root in a good residue field, its corresponding parameter, and the four Frobenius traces. The point counting uses $y^2=x^3-3kx-2k$ with $k=j/(j-1728)$, with $y^2=x^3+1$ for $j=0$ and $y^2=x^3+x$ for $j=1728$. The trace is the negative of the sum of the quadratic characters of the right-hand side over the prime field. In the ordinary cases compare the squarefree part of $a_p^2-4p$. In every row the two entries of the indicated pair have the same reduction isogeny type in the geometric sense, whereas neither of the other entries has that type.
+\begin{center}\footnotesize
+\begin{tabular}{c c c c c}
+\toprule
+&\multicolumn{2}{c}{Level 4}&\multicolumn{2}{c}{Level 16}\\
+Pair&$(p,z,t)$&Traces&$(p,z,t)$&Traces\\\midrule
+12&$(59,11,0)$&$(4,-4,6,-9)$&$(43,21,21)$&$(-4,-4,8,-2)$\\
+13&$(19,16,11)$&$(0,-4,0,6)$&$(43,38,30)$&$(4,8,4,8)$\\
+14&$(23,16,0)$&$(0,8,6,0)$&$(23,13,0)$&$(0,8,6,0)$\\
+23&$(19,5,18)$&$(5,-8,-8,4)$&$(23,3,13)$&$(-2,8,8,-6)$\\
+24&$(47,2,25)$&$(-6,0,6,0)$&$(47,31,25)$&$(-6,0,6,0)$\\
+34&$(41,2,27)$&$(-7,3,6,6)$&$(19,5,15)$&$(-8,5,-4,-4)$\\\bottomrule
+\end{tabular}
+\end{center}
+At the example $(p,z,t)=(59,11,0)$, the pair's trace discriminants are both $-220$, while the other two are $-200$ and $-155$. Their ordinary quadratic fields are respectively
+\[\Q(\sqrt{-55}),\qquad\Q(\sqrt{-2}),\qquad\Q(\sqrt{-155}).\] The other curves cannot be geometrically isogenous to the pair.
+
+\begin{proposition}[Small-level exclusion]\label{smalllevel}
+At a finite parameter of the specified curve, if a pair is linked by a cyclic isogeny of degree 4 or 16, neither remaining coordinate can be isogenous to that pair.
+\end{proposition}
+\begin{proof}
+Any such parameter gives a noncuspidal point of the corresponding $X_0(N)$ and hence a root of (\ref{levelpoly}). Cusps do not give admissible common parameters: both modular values at a cusp are infinity, and $T_i(\infty)=i$ differs from $T_j(\infty)=j$. The irreducible polynomial puts all its roots in one rational conjugacy orbit. The simple-root check at the displayed prime supplies, by Hensel's lemma, an embedding of the root field into a local field with exactly the displayed reductions, and none of the four rational functions has a pole at the chosen residue. Potential good reduction then allows specialization of geometric isogenies after finite extension. The comparison of ordinary endomorphism fields or ordinary versus supersingular types in the corresponding row excludes a third coordinate. Since isogeny is preserved by Galois conjugation, the same exclusion applies to all roots. \end{proof}
+This result uses the standard modular parametrizations and specialization of isogenies. It does not require a wild-inertia bound or a cutoff on arbitrary isogeny degrees.
+
+\section{How the finite results enter the proposed global argument}
+The CM part of the source argument is elementary. If $j_i(t)$ is CM, integrality at each partition prime forces $t$ into the numerator residue for coordinate $i$, with $\vp(t-a_i)\ge1$. Any other coordinate is in a different numerator class at one of the three primes and thus cannot be CM simultaneously. If $i$ is CM and $j,k$ form an isogeny pair disjoint from $i$, choose the prime pairing $i$ with $j$. Then $j_j$ is integral and $j_k$ is nonintegral, inconsistent with geometric isogeny. This rules out two CM coordinates and a CM singleton together with a disjoint isogeny. Conditions with a CM coordinate isogenous to another imply two CM coordinates.
+
+For the triple-isogeny part, the original reduction to small levels is conditional on extending the good-region filter to wild roots of unity. It proceeds as follows. If a finite triple survived, its parameter would reduce into $1,\dots,6$ at each of the three primes. At a pole two healthy members have Tate parameters of equal valuation with ratio reducing to an element of $\F_p^\times$. At a numerator residue there are either two healthy members, or two members of the vanishing numerator class and one healthy member. Isogeny with the healthy member rules out integral $j$ for the other two. Their numerator valuations are equal and less than one, and their ratio of leading units reduces to one. Again one obtains an equal-valuation pair whose ratio is a root of unity of order $m\mid(p-1)p^n$ for some $n\ge0$.
+
+For equal valuation Tate periods with quotient of exact order $m$, the primitive cyclic isogeny has degree $m^2$: the primitive power map is exponent $m$ with index $m$ on the period lattice. The curves are non-CM (a negative valuation of $j$ excludes CM). Their characteristic-zero Hom groups have rank one. Composition implies the primitive degree of one edge divides the product of the other two primitive degrees. If two selected edges at the three primes coincide, the corresponding $m$ divides the gcd of the two orders allowed by the primes, hence is $1,2$ or $4$. If they are all distinct, divisibility under composition removes the wild primes, since each is absent from the other two $p-1$ values. The edge selected at 11 then has $m\mid10$, and 5 cannot divide the orders from 13 or 17, so $m=1$ or $2$. Thus a finite triple would have an edge of degree $1,4$ or $16$. Proposition~\ref{smalllevel} excludes the latter two. The six finite level-one equalities reduce into the good region at the primes displayed in Section~\ref{levels}, so the claimed full good-region exclusion would eliminate those also.
+
+This describes the dependency of the source's atypical-locus statement: on a Hodge-generic curve in $Y(1)^4$ a special condition of codimension at least two includes two CM coordinates, a CM coordinate and a disjoint isogeny, two disjoint isogenies, or an isogenous triple. The elementary CM and small-level exclusions above are useful, but the disjoint matching result and the reduction of arbitrary triples to small levels still depend on the missing local analytic proof. In particular we do not claim that the complete atypical locus is a singleton.
+
+\section{Outstanding wild-inertia proof obligations}\label{wild}
+The source proposes three types of local exclusion for arbitrary ramified parameters. We preserve their precise relations to make the limitations of the finite tests unambiguous. None of the following is established solely by the numerical replay.
+
+\paragraph{Good domain.} Write the inverse-coordinate relation as $v=f(u)$, with $f\equiv F\pmod p$. If the two roots of unity have wild parts, use a primitive $p$th root $\zeta$ and compare
+\[
+\frac{f(\zeta^a u)-\zeta^b f(u)}{\zeta-1}.
+\]
+Its claimed reduced numerator, after multiplication by unit denominators, is $a u F'(u)-bF(u)$, of degree at most two for a disjoint matching, at most three for a triple. The source uses inertia on the cyclotomic parts to obtain more roots on one disk than that degree: for $p^n$ with $n\ge2$, the action by $1+p^{n-1}$; for $n=1$, the nonzero residue powers. The uniform analytic inverse, zero-multiplicity bound on the disks, and compatible inertia action on \emph{both} ratios need to be justified. The Frobenius filter does not establish those facts.
+
+\paragraph{Numerator disks.} Write the healthy ratio as $\beta X$, where $\beta$ is its Teichm\"uller part and $X$ has exact order $p^n>1$. Set $\eta=\vp(X-1)=1/\varphi(p^n)$. The source compares the normalized ratio of the other pair with a residue M\"obius function $h_0(X)$. With healthy poles $k',k$ and other poles $i,j$, its numerator and denominator are proportional to
+\[
+\bar\beta(k-i)X+i-k',\qquad \bar\beta(k-j)X+j-k'.
+\]
+The proposed squaring-inertia test is $h_0(X^2)-h_0(X)^2$, with nonzero reduction of vanishing order at most four at $X=1$. The claimed approximation has error valuation at least $1-\eta$. Since $4\eta<1-\eta$ for the three primes, this would contradict torsion. The normalized ratio estimate and inertia equivariance need a uniform proof; the finite numerator rows used only $X=1$.
+
+\paragraph{Pole disks.} Let $e=\varphi(p^n)$, $G_0=Q_i/Q_j$, $F_0=Q_j/p$, with the notation of the original pole test. In the proposed wild case, $\vp(Q_i)=1+1/e$, $\vp(Q_j)=1$. The torsion expression is
+\[
+W=G_0^e/(pF_0).
+\]
+For $n\ge2$ the source uses $u\mapsto\zeta_p u$ and asserts that torsion forces the logarithmic derivative $uF_0'/F_0$ to agree with an integer to valuation at least $1/(p-1)$, whereas its nonconstant reduced rational function gives an upper bound $2/e$. For $n=1$ put $\pi=X-1$. The source claims the expansions $G_0=C_1\pi/(1+b\pi)$, $F_0=C_2(1+b\pi)/(1+c\pi)$ up to relative errors of order at least $\pi^{p-2}$, and that, after rational-unit scaling and use of the cyclotomic equation, the first two coefficients of $W$ are $c-1/2$ and $1/3-c/2$. Comparing with $(1+\pi)^j$ would imply $(2c-1)^2=2/3$ in $\F_p$. The finite replay verifies that $2/3$ is nonsquare at 11, 13 and 17, but it does not prove the uniform expansions or the logarithmic-derivative exclusion. These are essential proof obligations for the global conclusion; a finite calculation in $\Q_p$ at $X=1$ cannot replace them.
+
+\section{Reproduction and provenance}
+The companion directory \texttt{modular-matching-data} contains the original checkers:\par
+\noindent\texttt{modular.py}, \texttt{good\_region.py}, and \texttt{boundary.py}. It also contains the recorded degree-three residual test in \texttt{good\_region\_example.py}, a separate \texttt{level\_checks.py} extracted from the shared checker, and the twelve complete polynomial coefficient arrays. It includes the actual execution logs and a dependency file. Python 3 with SymPy 1.14.0 reproduces the finite tests, using exact integers, finite-field polynomials, and finite unramified rings; no external data or arbitrary-degree modular polynomial search is required. The equations, filter construction, tables and sample polynomial here specify the computations directly. The source is the dated \texttt{other-results-source.txt} extract (file lines 19--118) and the subsequent checked \texttt{certificate-supplement.zip}. The arithmetic replay was rerun for this manuscript. The broader sufficient local criterion for curves of arbitrary genus in the source is not claimed or needed.
+
+\paragraph{AI disclosure.} Substantial AI work was involved in the original derivations, computational checks, replay, and preparation of this manuscript. The verified contribution is the explicit finite certificate, with its stated hypotheses. The paper is not a peer-reviewed proof of the proposed complete global locus, and asserts no novelty or priority relative to the literature.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{maier} R. S. Maier, \emph{Algebraic hypergeometric transformations of modular origin}, arXiv:math/0501425v3, modular parametrizations (printed p.~24). \url{https://arxiv.org/abs/math/0501425}.
+\bibitem{tate} Tate uniformization and isogeny criterion, elliptic curve notes cited by the original extract, p.~24. \url{https://web.ma.utexas.edu/users/voloch/Preprints/ellnotesall.pdf}.
+\bibitem{waterhouse} W. C. Waterhouse, \emph{Abelian varieties over finite fields}, Ann. Sci. \`Ec. Norm. Sup\'er. (4) 2 (1969), 521--560. \url{https://www.numdam.org/item/ASENS_1969_4_2_4_521_0/}.
+\bibitem{source} Original dated extract, \texttt{other-results-source.txt}, sections ``An exact list for three disjoint modular matchings'' and ``Completing the entire atypical locus on this curve''; exact replay archive \texttt{certificate-supplement.zip}, 11 December 2026. The relevant reproducible inputs accompany this note.
+\end{thebibliography}
+\end{document}
