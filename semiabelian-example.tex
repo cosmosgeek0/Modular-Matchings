@@ -1,0 +1,39 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\scope}[1]{\textbf{Scope.} #1\par\smallskip}
+\title{An explicit optimal defect-two point missed by the bounded-height open locus}\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}\date{11 December 2026}\begin{document}\maketitle
+
+\scope{An explicit surface in a split five-dimensional torus, not a general finiteness theorem for semiabelian or mixed Shimura varieties.}
+Let $X\subset (\mathbb G_m)^5$ be the surface given by
+\[
+\bigl(2(1-\sqrt2s),\;3(1+s),\;2(1+\sqrt3t),\;3(1+t^2),\;1+t\bigr),
+\]
+with every coordinate nonzero. The parameters are recovered from the second and fifth coordinates, so this is the closed smooth graph on the indicated open parameter domain. Put $P=(2,3,2,3,1)$, at $(s,t)=(0,0)$.
+
+A special subvariety of a torus means a torsion translate of a connected subtorus. Define defect as the dimension of the smallest special subvariety containing a given irreducible subvariety minus its dimension. We show that $P$ is an optimal singleton of defect two and is maximal atypical in $X$, but belongs to the exceptional $3$-anomalous locus of the bounded-height theorem.
+
+The smallest special subvariety containing $P$ is the two-dimensional torus
+\[
+H=\{(u,v,u,v,1):u,v\ne0\}.
+\]
+Indeed 2 and 3 are multiplicatively independent, and the powers of $P$ in any fixed positive arithmetic progression are Zariski dense in $H$. Hence every torsion coset containing $P$ contains $H$. Use quotient coordinates $(x_1/x_3,x_2/x_4,x_5)$ on $(\mathbb G_m)^5/H$. At $P$ its differential on $X$ (in logarithmic coordinates) is the matrix
+\[
+\begin{pmatrix}-\sqrt2&-\sqrt3\\1&0\\0&1\end{pmatrix},
+\]
+whose image is the plane $a+\sqrt2 b+\sqrt3 c=0$. The three coefficients are rationally independent, so this plane contains no nonzero rational vector. The quotient is immersive at $P$. For a torsion coset of dimension 2 or 3 containing $P$, its quotient by $H$ has tangent of dimension 0 or 1, rational in logarithmic coordinates. Its intersection with $X$ is isolated at $P$ because the tangent intersection is zero. A larger irreducible subvariety of $X$ through $P$ with defect at most two would thus have to be the whole surface in a torsion coset of dimension at most four. The quotient tangent plane would then lie in a rational plane of dimension at most two. This is impossible, since it is an irrational plane and contains no rational line. Therefore $\delta(X)=3$, and every positive-dimensional subvariety of $X$ through $P$ has defect strictly greater than two. This is exactly optimality, and $P$ is maximal atypical: its intersection with $H$ is zero-dimensional whereas the expected dimension is $2+2-5=-1$; a larger atypical subvariety would have defect less than $\delta(X)$.
+
+On the other hand the curve obtained by fixing $t=0$ lies in a translate of the first two-coordinate subtorus. For the index $s_0=3=5-2$ the anomalous inequality in K\"uhne's definition is
+\[
+\dim Y>\max(0,s_0-\operatorname{codim} B)=0
+\]
+for that two-dimensional subgroup $B$. The curve has dimension one. In fact every point of $X$ lies on such a curve by fixing its second parameter. Thus $P$ belongs to the excluded anomalous locus of the height theorem with $s_0=3$, even though it is optimal of defect two. This does not contradict the theorem: it shows that its height bound on the complementary open set cannot, without further reasoning, be used on all such optimal points. The exact differential is independently reproduced in \texttt{check.py}.
+
+\textbf{Source and scope.} The example is recovered from the second original extract, lines 138--142. The definition and height theorem are from L. K\"uhne, \emph{The bounded height conjecture for semiabelian varieties}, \href{https://arxiv.org/abs/1703.03891}{arXiv:1703.03891v4}, definition (1), Theorem 2 (pp.1--2). This explicit example does not assert failure of any conjectural height bound on a different open locus, nor does it establish the broader defect-one or relative-curve finiteness arguments in the extract. Those arguments are not included.
+\par\medskip\textbf{Disclosure.} Substantial AI assistance (ChatGPT) was used in the original research record, mathematical review, drafting and computational replay. This is a recovery of a pre-existing argument, not a claim of priority or a general conjecture solution.\end{document}
